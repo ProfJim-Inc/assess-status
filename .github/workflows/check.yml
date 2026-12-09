@@ -27,6 +27,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
+        # Only the Check step runs Node, so a failed Node download cannot block publishing a notice.
+        if: github.event_name != 'push'
         with:
           # Exact version: "26" would resolve to the runner image's built-in 26.x, which lags Node security releases.
           node-version: 26.15.0
